@@ -1,0 +1,24 @@
+com.service.post
+│
+├── command
+│   ├── controller
+│   ├── service
+│   ├── handler
+│   └── model
+│
+├── query
+│   ├── controller
+│   ├── service
+│   ├── handler
+│   └── model
+│
+├── domain
+│   ├── model
+│   └── repository
+│
+├── common
+│   ├── exception
+│   ├── mapper
+│   └── util
+│
+└── PostApplication.java
