@@ -20,16 +20,16 @@ public class ReactionCommandService {
     private final PostRepository postRepository;
 
     @Transactional
-    public Reaction addReaction(Long postId, String type, String userId, String userName) {
+    public Reaction addReaction(Long postId, String type, String userId, String username) {
         Post post = postRepository.findById(postId)
-            .orElseThrow(() -> new EntityNotFoundException("post not found"));
+                .orElseThrow(() -> new EntityNotFoundException("post not found"));
 
         Reaction reaction = new Reaction();
         reaction.setType(type);
         reaction.setUserId(userId);
-        reaction.setType(userName);
+        reaction.setUsername(username);
         reaction.setPost(post);
-        post.incrementComment();
+        post.incrementReaction();
         postRepository.save(post);
 
         return reactionRepository.save(reaction);
@@ -38,12 +38,12 @@ public class ReactionCommandService {
     @Transactional
     public Reaction updateReaction(Long postId, Long reactionId, String userId, String newType) {
         Reaction reaction = reactionRepository.findById(reactionId)
-            .orElseThrow(() -> new EntityNotFoundException("reaction not found"));
+                .orElseThrow(() -> new EntityNotFoundException("reaction not found"));
 
         if (!reaction.getUserId().equals(userId)) {
             throw new AccessDeniedException("You are not allowed to update this reaction");
         }
-        
+
         if (!reaction.getPost().getId().equals(postId)) {
             throw new AccessDeniedException("You are not allowed to update this reaction");
         }
@@ -53,22 +53,21 @@ public class ReactionCommandService {
     }
 
     @Transactional
-    public void deleteReaction(Long postId, Long reactionId,String userId) {
+    public void deleteReaction(Long postId, Long reactionId, String userId) {
         Reaction reaction = reactionRepository.findById(reactionId)
-            .orElseThrow(() -> new EntityNotFoundException("reaction not found"));
+                .orElseThrow(() -> new EntityNotFoundException("reaction not found"));
 
         if (!reaction.getUserId().equals(userId)) {
             throw new AccessDeniedException("You are not allowed to delete this reaction");
         }
-        
+
         if (!reaction.getPost().getId().equals(postId)) {
             throw new AccessDeniedException("You are not allowed to delete this reaction");
         }
 
         Post post = reaction.getPost();
-        post.decrementComment();
+        post.decrementReaction();
         postRepository.save(post);
         reactionRepository.deleteById(reactionId);
     }
 }
-

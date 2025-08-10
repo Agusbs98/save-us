@@ -10,18 +10,9 @@ import java.util.List;
 public interface PostMapper {
 
     ImageDTO imageToImageDTO(Image image);
-    List<ImageDTO> imagesToImageDTOs(List<Image> images);
-/* 
-    CommentDTO commentToCommentDTO(Comment comment);
-    List<CommentDTO> commentsToCommentDTOs(List<Comment> comments);
 
-    ReactionDTO reactionToReactionDTO(Reaction reaction);
-    List<ReactionDTO> reactionsToReactionDTOs(List<Reaction> reactions);
- */
+    List<ImageDTO> imagesToImageDTOs(List<Image> images);
+
     @Mapping(target = "images", source = "images")
-    /* 
-    @Mapping(target = "comments", source = "comments")
-    @Mapping(target = "reactions", source = "reactions") 
-    */
     PostDTO postToPostDTO(Post post);
 }

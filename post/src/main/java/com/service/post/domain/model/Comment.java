@@ -22,11 +22,10 @@ public class Comment {
 
     @Column(nullable = false)
     private String userId;
-    
+
     @Column(nullable = false)
     private String content;
 
-    
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "post_id", nullable = false)
     @JsonIgnore

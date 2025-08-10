@@ -3,14 +3,15 @@ package com.service.post.query.model;
 public class ReactionDTO {
     private Long id;
     private String type;
-    private String userName;
+    private String username;
 
-    public ReactionDTO() {}
+    public ReactionDTO() {
+    }
 
-    public ReactionDTO(Long id, String type, String userName) {
+    public ReactionDTO(Long id, String type, String username) {
         this.id = id;
         this.type = type;
-        this.userName = userName;
+        this.username = username;
     }
 
     public Long getId() {
@@ -29,12 +30,11 @@ public class ReactionDTO {
         this.type = type;
     }
 
-    public String getUserName() {
-        return userName;
+    public String getUsername() {
+        return username;
     }
 
-    public void setUserName(String userName) {
-        this.userName = userName;
+    public void setUsername(String username) {
+        this.username = username;
     }
 }
-
